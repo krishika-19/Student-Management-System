@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" 
+integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+</head>
+<body>
+
+     <nav class="navbar navbar-expand-md bg-dark navbar-dark"> 
+            <!---Brand -->
+            <a class="navbar-brand" href="#">
+            Student Management System</a>
+       
+            <!-- Navbar Links -->
+            <div class="collapse navbar-collapse" id="collapseibleNavbar">
+                 <ul class="navbar-nav">
+                 <li><a th:href="@{/students}">
+                 Home Page
+                 </a></li>
+                 </ul>
+            </div>
+      </nav>
+       
+     <div class="container">
+         <div class=row>
+              <div class="col-lg-6 col-md-6 col-sm-6 container justify-content-center card">
+                   <div class="text-center" style="font-size: 30px;">Create Student Form</div>
+                   
+                   <div class="card-body"></div>
+                   
+                   <form th:action="@{/students/edit/{id}(id=${student.id})}" th:object="${student}" method="post">
+                         <div class="form-group">
+                              <label>Student First Name</label>
+                              <input type="text" name="firstName" class="form-control" th:field="*{firstName}"
+                                     placeholder="Enter the First Name">
+                         </div>
+                         <div class="form-group">
+                              <label>Student Last Name</label>
+                              <input type="text" name="lastName" class="form-control" th:field="*{lastName}"
+                                     placeholder="Enter the Last Name">
+                         </div>
+                         <div class="form-group">
+                              <label>Student Email</label>
+                              <input type="text" name="email" class="form-control" th:field="*{email}"
+                                     placeholder="Enter the Email">
+                         </div>
+                         <div class="box-footer">
+                              <button type="submit" class="btn btn-primary">Submit</button>
+                         </div>
+                   </form>
+              </div>
+         </div>
+     </div>
+</body>
+</html>
