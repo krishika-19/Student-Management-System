@@ -1,57 +1,257 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-<meta charset="ISO-8859-1">
-<title>Insert title here</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" 
-integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f6f4fc;
+            color: #29263d;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            color: #7655c9;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: #7655c9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #858197;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 15px;
+            padding: 28px;
+            box-shadow: 0 5px 25px rgba(50,40,90,0.06);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .table-header h2 {
+            font-size: 20px;
+        }
+
+        .add-btn {
+            background: #7655c9;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .add-btn:hover {
+            background: #6040ad;
+            color: white;
+            text-decoration: none;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        thead {
+            background: #f1edfa;
+        }
+
+        th {
+            color: #66548e;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 17px 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 17px 15px;
+            border-bottom: 1px solid #eeeaf5;
+            color: #555168;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #faf9fe;
+        }
+
+        .update-btn, .delete-btn {
+            display: inline-block;
+            padding: 9px 15px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .update-btn {
+            background: #e9e3fa;
+            color: #6c4cbb;
+        }
+
+        .delete-btn {
+            background: #fee9ec;
+            color: #d34b61;
+        }
+
+        .update-btn:hover {
+            background: #dcd1f5;
+            color: #6040ad;
+            text-decoration: none;
+        }
+
+        .delete-btn:hover {
+            background: #fbd5db;
+            color: #b83249;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #89859a;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .table-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .table-card {
+                padding: 18px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-       <nav class="navbar navbar-expand-md bg-dark navbar-dark"> 
-            <!---Brand -->
-            <a class="navbar-brand" href="#">
-            Student Management System</a>
-       
-            <!-- Navbar Links -->
-            <div class="collapse navbar-collapse" id="collapseibleNavbar">
-                 <ul class="navbar-nav">
-                 <li><a th:href="@{students}">
-                 Home Page
-                 </a></li>
-                 </ul>
+
+    <nav>
+        <div class="logo">Student Management System</div>
+        <a th:href="@{/home}">Home Page</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>Student Dashboard</h1>
+            <p>Manage and organize your student records easily.</p>
+        </div>
+
+        <div class="table-card">
+
+            <div class="table-header">
+                <h2>Student Records</h2>
+
+                <a th:href="@{/students/new}" class="add-btn">
+                    + Add Student
+                </a>
             </div>
-       </nav>
-       
-       <div class="container">
-       
-        <div class="text-center">
-             <h2 class=text-center>Student List</h2>     
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Update</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="student : ${students}">
+                            <td th:text="${student.firstName}"></td>
+                            <td th:text="${student.lastName}"></td>
+                            <td th:text="${student.email}"></td>
+
+                            <td>
+                                <a th:href="@{/students/edit/{id}(id=${student.id})}"
+                                   class="update-btn">
+                                    Edit
+                                </a>
+                            </td>
+
+                            <td>
+                                <a th:href="@{/students/delete/{id}(id=${student.id})}"
+                                   class="delete-btn"
+                                   onclick="return confirm('Are you sure you want to delete this student?')">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
         </div>
-        
-        <div class="row">
-        <div class="col-lg-3">
-             <a th:href="@{students/new}" class="btn btn-primary btn-sm mb-3">Add Student</a>
-        </div>
-        
-        </div>
-       <table class="table table-striped table-bordered">
-           <thead>
-                 <tr>
-                    <th>First Name</th>
-                    <th>Last Name</th>
-                    <th>Email</th>
-                    <th>Action</th>
-                 </tr>
-           </thead>
-           <tbody>
-                <tr th:each="student:${students}" >
-                  <td th:text="${student.FirstName}"></td>
-                  <td th:text="${student.lastName}"></td>
-                  <td th:text="${student.email}"></td>
-                  <td><a th:href="@{students/edit/{id}(id=${student.id})}" class="btn btn-info">Update</a></td>
-                </tr>
-           </tbody>
-       </table>
-       </div>
+    </div>
+
+    <footer>
+        Student Management System | B3 Batch
+    </footer>
+
 </body>
 </html>

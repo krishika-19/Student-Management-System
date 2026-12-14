@@ -1,23 +1,25 @@
 package com.ycceB3SMS.Nagpur.entity;
 
-//configures table column
+
+//configure table column.
 import jakarta.persistence.Column;
-//Entity--> Marks class as a database entity
+//Entity -->Mark class as databased entity.
 import jakarta.persistence.Entity;
-//Auto-generates ID
+//Auto-generats ID
 import jakarta.persistence.GeneratedValue;
-//Defines ID Generation strategy
-//GenerationType specifies how IDs should be generated 
-//Common Type
-//Auto --> Hibernate choose strategy
-//IDENTITY -->Auto Increment 
-//SEQUENCE -->Uses database sequence 
-//TABLE --> Uses seperate table for IDs
+//Defines ID generation
 import jakarta.persistence.GenerationType;
-//Defines primary key
+//Defines ID Generation strategy.
+// GenerationType specifies HOW IDs should be generated
+//Common type,
+//Auto -->hibernate choose strategy
+//Identity -->Auto Increment
+//SEQUENCE -->Uses database sequence
+//Table -->Uses seperates table for IDs.
 import jakarta.persistence.Id;
-//specified table name 
+//Defines Primary key.
 import jakarta.persistence.Table;
+//Specified table name.
 
 @Entity
 @Table(name="students")

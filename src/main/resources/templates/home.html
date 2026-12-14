@@ -1,11 +1,153 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f6f4fc;
+            color: #29263d;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            color: #7655c9;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #7655c9;
+            font-weight: 600;
+        }
+
+        .hero {
+            min-height: 82vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ebe5fb;
+            color: #7655c9;
+            padding: 9px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: #7655c9;
+        }
+
+        .description {
+            color: #77738b;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #7655c9;
+            color: white;
+            padding: 15px 28px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #6040ad;
+            transform: translateY(-3px);
+            color: white;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #89859a;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            h1 {
+                font-size: 34px;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-	<h1 style=text-align:center>Welcome B3 Batch</h1>
+
+    <nav>
+        <div class="logo">Student Management System</div>
+        <a href="/students">Student Records</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tag">WELCOME TO STUDENT MANAGEMENT SYSTEM</div>
+
+            <h1>Manage Your Students <span>Smarter & Better</span></h1>
+
+            <p class="description">
+                A simple and efficient platform to manage student information.
+                Add new students, view records, update details and manage
+                student information in one place.
+            </p>
+
+            <a href="/students" class="btn">Explore Student Records →</a>
+        </div>
+    </section>
+
+    <footer>
+        Student Management System | B3 Batch
+    </footer>
 
 </body>
 </html>
